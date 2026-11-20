@@ -2,7 +2,7 @@
 
 Leçons classées par session, du plus récent au plus ancien.
 Les worktrees étant désormais **interdits** (AGENTS.md), toutes les leçons spécifiques aux worktrees ont été supprimées.
-Voir `REX_ESSENTIELS.md` pour le condensé des 15 règles les plus importantes.
+Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
