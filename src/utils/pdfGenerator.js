@@ -50,9 +50,64 @@ export const exportToPDF = (character, gameData = {}, detailed = false, printWin
             ${htmlContent}
 
             <script>
+                // Découpe en feuilles : chaque .recap-page a la taille fixe d'une feuille imprimée.
+                // Les rubriques qui dépassent partent sur une feuille de suite (même fond, même marges).
+                // L'écran montre ces feuilles, l'impression imprime ces mêmes feuilles : rendu identique.
+                function decouperEnFeuilles() {
+                    document.querySelectorAll('.recap-page').forEach(function (feuille) {
+                        var cur = feuille;
+                        for (var garde = 0; garde < 20; garde++) {
+                            var r = cur.getBoundingClientRect();
+                            var limite = r.bottom - parseFloat(getComputedStyle(cur).paddingBottom);
+                            var enfants = Array.prototype.slice.call(cur.children);
+                            // i > 0 : au moins une rubrique reste sur la feuille (pas de boucle infinie)
+                            var idx = enfants.findIndex(function (e, i) { return i > 0 && e.getBoundingClientRect().bottom > limite + 0.5; });
+                            if (idx === -1) break;
+                            // Bloc à deux colonnes qui déborde : on garde sur cette feuille les rubriques
+                            // qui y tiennent, les suivantes partent dans un bloc identique sur la feuille de suite
+                            var bloc = enfants[idx];
+                            if (bloc.classList.contains('recap-deux-colonnes') && bloc.children.length > 1) {
+                                var blocSuite = bloc.cloneNode(false);
+                                while (bloc.children.length > 0 && bloc.getBoundingClientRect().bottom > limite + 0.5) {
+                                    blocSuite.prepend(bloc.lastElementChild);
+                                }
+                                if (bloc.children.length > 0) {
+                                    bloc.after(blocSuite);
+                                    enfants = Array.prototype.slice.call(cur.children);
+                                    idx = idx + 1;
+                                } else {
+                                    while (blocSuite.firstElementChild) bloc.appendChild(blocSuite.firstElementChild);
+                                }
+                            }
+                            // Un titre de rubrique ne reste pas seul en bas de feuille : il suit son contenu
+                            while (idx > 1 && enfants[idx - 1].classList.contains('carac-main-title')) idx--;
+                            var suite = cur.cloneNode(false);
+                            suite.classList.remove('recap-page-1', 'recap-page-2');
+                            cur.after(suite);
+                            enfants.slice(idx).forEach(function (e) { suite.appendChild(e); });
+                            cur = suite;
+                        }
+                    });
+                }
+
+                // Petits écrans : on réduit l'affichage des feuilles (jamais à l'impression)
+                function ajusterZoom() {
+                    var mm = document.createElement('div');
+                    mm.style.width = '204mm'; document.body.appendChild(mm);
+                    var largeur = mm.offsetWidth + 40; mm.remove();
+                    document.body.style.zoom = Math.min(1, window.innerWidth / largeur);
+                }
+                window.addEventListener('beforeprint', function () { document.body.style.zoom = 1; });
+                window.addEventListener('afterprint', ajusterZoom);
+                window.addEventListener('resize', ajusterZoom);
+
                 // On laisse une seconde magique à Tailwind pour analyser et générer son CSS
                 setTimeout(() => {
-                    window.print();
+                    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+                        decouperEnFeuilles();
+                        ajusterZoom();
+                        window.print();
+                    });
                 }, 1200);
             </script>
         </body>

@@ -4,6 +4,26 @@ Historique des messages rédigés pour Discord à chaque version, du plus récen
 
 ---
 
+## v18.2.3 — Le Parchemin Bien Relié 📜
+
+Chers Héritiers,
+
+L'imprimeur de la rue des Grands-Augustins nous a fait bien des misères : vos fiches sortaient de ses presses entrecoupées de feuillets blancs, et sur les parchemins les plus fournis, il rognait sans vergogne le bas de la page, emportant vos contacts, vos langues et vos titres de noblesse !
+
+Le relieur est passé par là. Chaque feuille tient désormais dans son cadre, rien n'est plus coupé, et ce qui déborde poursuit son chemin sur un feuillet supplémentaire, orné du même parchemin. Mieux encore : l'aperçu qui s'affiche avant l'impression est le reflet exact de ce qui sortira des presses.
+
+Vos portraits prennent la forme de médaillons ovales, de part et d'autre de l'emblème des Héritiers, et vos relations, biens et savoirs se rangent en deux colonnes — de quoi épargner bien du papier.
+
+📄 Plus de pages blanches dans la fiche PDF
+✂️ Plus rien de coupé en bas de page
+🪞 L'aperçu montre exactement ce qui sera imprimé
+🖼️ Portraits en médaillons ovales, cadre parchemin complet
+🧪 615 Sentinelles — aucune régression
+
+*Mise à jour du 29 Novembre 1899*
+
+---
+
 ## v18.2.2 — Les Brevets d'Invention 📜
 
 Chers Héritiers,

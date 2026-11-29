@@ -2,6 +2,19 @@
 
 export const VERSION_HISTORY = [
   {
+    version: "18.2.3 - \"Le Parchemin Bien Relié 📜\"",
+    date: "29 Novembre 2026",
+    description: "La fiche PDF ne sort plus de pages blanches, ne coupe plus rien, et l'aperçu à l'écran est exactement ce qui sera imprimé.",
+    changes: [
+      "📄 **Fix — Pages blanches :** Les pages 2 et 4 de la fiche PDF sortaient vides. Chaque page était un peu plus haute que la feuille et débordait sur une feuille blanche. Corrigé.",
+      "✂️ **Fix — Contenu coupé :** Sur les fiches bien remplies, le bas de la page 2 disparaissait (Contacts, Érudition & Langues, Familles, Titres & Statuts). Ce qui ne tient pas passe désormais sur une feuille suivante, avec le même parchemin.",
+      "🪞 **Aperçu fidèle :** L'aperçu à l'écran montre exactement les feuilles qui seront imprimées : mêmes tailles, mêmes marges, même découpage.",
+      "🖼️ **Mise en page :** Le cadre parchemin s'affiche en entier ; le nom passe sous le logo ; les portraits, désormais en médaillons ovales, et le type de fée se logent de part et d'autre du logo.",
+      "📚 **Deux colonnes :** Métiers, Équipement, Contacts, Érudition et Familles se partagent deux colonnes, sur le PDF comme sur le Bilan. Une feuille de gagnée sur bien des fiches.",
+      "🧪 **615 Sentinelles — aucune régression.** 3 nouvelles sentinelles veillent sur l'impression.",
+    ],
+  },
+  {
     version: "18.2.2 - \"Les Brevets d'Invention 📜\"",
     date: "18 Novembre 2026",
     description: "Un Atout qui rapporte de la Fortune (comme les Brevets du Fouinard) la rapporte enfin, même acheté après le scellement.",

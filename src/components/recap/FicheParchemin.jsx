@@ -339,12 +339,73 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
 
     const pageStyle = baseUrl ? {
         backgroundImage: `url(${baseUrl}/assets/cadre-feuille.png)`,
-        backgroundSize: 'cover',
+        backgroundSize: '100% 100%', // cadre entier (cover rognait les bords gauche/droit)
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
         WebkitPrintColorAdjust: 'exact',
         printColorAdjust: 'exact',
     } : {};
+
+    // Règles compactes communes à l'impression et à l'aperçu « feuille »
+    const compactRules = `
+                    .no-print { display: none !important; }
+                    .recap-header { padding-bottom: 4px !important; margin-bottom: 6px !important; }
+                    .recap-char-name { font-size: 22px !important; }
+                    .carac-main-title { font-size: 11px !important; padding: 2px 7px !important; margin-bottom: 4px !important; margin-top: 4px !important; }
+                    .carac-grid { gap: 4px !important; margin-bottom: 6px !important; }
+                    .carac-box { padding: 2px 4px !important; }
+                    .carac-score { font-size: 15px !important; }
+                    .recap-box { padding: 5px 7px !important; margin-bottom: 5px !important; }
+                    .comp-line { font-size: 11px !important; margin-bottom: 0px !important; }
+                    .combat-circle { width: 30px !important; height: 30px !important; font-size: 13px !important; }
+                    .combat-label { font-size: 7px !important; margin-top: 2px !important; }
+                    .field { margin-bottom: 1px !important; }`;
+
+    // Mode « feuille » (fenêtre PDF, baseUrl fourni) : écran et impression STRICTEMENT identiques.
+    // Chaque page est une feuille de taille fixe = zone imprimable A4 ; pdfGenerator découpe
+    // en feuilles supplémentaires ce qui dépasse, avant affichage et impression.
+    const feuilleRules = `
+                @page { margin: 3mm; }
+                body { background: #faf6ed !important; }
+                .recap-page, .recap-page-magie {
+                    width: 204mm !important; max-width: none !important;  /* A4 210mm - 2×3mm @page */
+                    height: 290mm !important;                             /* A4 297mm - 2×3mm @page - 1mm d arrondi */
+                    margin: 0 auto !important; border: none !important;
+                    page-break-after: always; break-after: page;
+                    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+                }
+                /* haut : sous le logo du fond (bas du logo ≈ 28mm) ; côtés : dans le cadre (ligne intérieure ≈ 16mm) */
+                .recap-page { padding: 31mm 17mm 6mm !important; }
+                .recap-page-magie { padding: 31mm 17mm 8mm !important; }
+                /* Page 1 : portrait remonté à gauche du logo, nom remonté juste sous le logo */
+                .recap-page-1 { padding-top: 27mm !important; }
+                .recap-portrait-p1 { position: absolute; top: 5mm; left: 26%; width: 19mm !important; height: 24mm !important; } /* ovale vertical */
+                .recap-portrait-spacer { display: none !important; }
+                /* Page 2 : portrait à gauche du logo, type de fée à droite, dans la bande du logo */
+                .recap-page-2 { padding-top: 30mm !important; }
+                .recap-entete-p2 { margin-bottom: 0 !important; }
+                .recap-portrait-p2 { position: absolute; top: 5mm; left: 26%; width: 19mm !important; height: 24mm !important; margin: 0 !important; } /* ovale vertical */
+                .recap-type-fee-p2 { position: absolute; top: 15.5mm; right: 22%; margin: 0 !important; }
+                @media screen {
+                    .recap-page, .recap-page-magie { margin-bottom: 8mm !important; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+                }
+                ${compactRules}`;
+
+    // Impression depuis l'appli (sans fond) : comportement historique, le contenu s'écoule.
+    const appPrintRules = `
+                @media print {
+                    body { background: #faf6ed !important; }
+                    @page { margin: 3mm; }
+                    .recap-page {
+                        box-shadow: none !important; margin: 0 !important; padding: 18mm 10mm 6mm !important;
+                        border: none !important; page-break-after: always;
+                    }
+                    .recap-page-magie {
+                        box-shadow: none !important; margin: 0 !important; padding: 8mm 12mm !important;
+                        border: none !important; page-break-after: always; height: 290mm !important;
+                    }
+                    ${compactRules}
+                }`;
 
     return (
         <div className="recap-wrapper font-serif">
@@ -357,13 +418,6 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                 .recap-page-magie {
                     max-width: 210mm; width: 100%; padding: 12mm 11mm; margin: 0 auto 20px;
                     box-sizing: border-box; font-family: 'Georgia', serif; color: #2c241b; display: flex; flex-direction: column;
-                }
-                @media print {
-                    .recap-page-magie {
-                        box-shadow: none !important; margin: 0 !important; padding: 8mm 12mm !important;
-                        border: none !important; page-break-after: always; height: 297mm !important;
-                        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
-                    }
                 }
                 .recap-header { text-align: center; border-bottom: 3px double #b5a287; padding-bottom: 6px; margin-bottom: 10px; }
                 .recap-char-name { font-family: 'Gismonda', Georgia, serif; font-size: 26px; font-weight: 900; color: #92400e; text-transform: uppercase; }
@@ -385,48 +439,25 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                 .detail-tag.xp  { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
                 .detail-tag.mag { background: #fdf4ff; border-color: #e9d5ff; color: #6b21a8; }
                 .detail-tag.cre { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+                .recap-deux-colonnes { column-count: 2; column-gap: 12px; }
+                .recap-rubrique { break-inside: avoid; page-break-inside: avoid; display: inline-block; width: 100%; }
                 .detail-comp-row { font-size: 8px; color: #8b7355; margin-top: 1px; padding-left: 8px; }
-                @media print {
-                    body { background: #faf6ed !important; }
-                    @page { margin: 3mm; }
-                    .recap-page {
-                        box-shadow: none !important;
-                        margin: 0 !important;
-                        padding: 18mm 10mm 6mm !important;
-                        border: none !important;
-                        page-break-after: always;
-                        height: 297mm !important;
-                        overflow: hidden !important;
-                        -webkit-print-color-adjust: exact !important;
-                        print-color-adjust: exact !important;
-                    }
-                    .no-print { display: none !important; }
-                    .recap-header { padding-bottom: 4px !important; margin-bottom: 6px !important; }
-                    .recap-char-name { font-size: 22px !important; }
-                    .carac-main-title { font-size: 11px !important; padding: 2px 7px !important; margin-bottom: 4px !important; margin-top: 4px !important; }
-                    .carac-grid { gap: 4px !important; margin-bottom: 6px !important; }
-                    .carac-box { padding: 2px 4px !important; }
-                    .carac-score { font-size: 15px !important; }
-                    .recap-box { padding: 5px 7px !important; margin-bottom: 5px !important; }
-                    .comp-line { font-size: 11px !important; margin-bottom: 0px !important; }
-                    .combat-circle { width: 30px !important; height: 30px !important; font-size: 13px !important; }
-                    .combat-label { font-size: 7px !important; margin-top: 2px !important; }
-                    .field { margin-bottom: 1px !important; }
-                }
+                ${baseUrl ? feuilleRules : appPrintRules}
             `}} />
 
             {/* ======================= PAGE 1 : LE MASQUE (FORME HUMAINE) ======================= */}
-            <div className="recap-page" style={pageStyle}>
+            <div className="recap-page recap-page-1" style={pageStyle}>
                 <div className="recap-header" style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px'}}>
                     {character.portrait_masked_url && (
                         <img
+                            className="recap-portrait-p1"
                             src={character.portrait_masked_url}
                             alt="Portrait masqué"
-                            style={{width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #b5a287', flexShrink: 0}}
+                            style={{width: '64px', height: '80px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #b5a287', flexShrink: 0}}
                         />
                     )}
                     <div className="recap-char-name">{character.nom || 'Inconnu'}</div>
-                    {character.portrait_masked_url && <div style={{width: '64px', flexShrink: 0}} />}
+                    {character.portrait_masked_url && <div className="recap-portrait-spacer" style={{width: '64px', flexShrink: 0}} />}
                 </div>
                 <div className="recap-box">
                     <div className="grid grid-cols-3 gap-4">
@@ -624,14 +655,15 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
             </div>
 
 			{/* ======================= PAGE 2 : LA FÉE (FORME DÉMASQUÉE) ======================= */}
-			<div className="recap-page" style={pageStyle}>
-				<div style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px'}}>
-					<div className="carac-main-title" style={{background: '#1e3a8a', margin: 0}}>{character.typeFee || 'Magie & Héritage'}</div>
+			<div className="recap-page recap-page-2" style={pageStyle}>
+				<div className="recap-entete-p2" style={{display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px'}}>
+					<div className="carac-main-title recap-type-fee-p2" style={{background: '#1e3a8a', margin: 0}}>{character.typeFee || 'Magie & Héritage'}</div>
 					{character.portrait_unmasked_url && (
 						<img
+							className="recap-portrait-p2"
 							src={character.portrait_unmasked_url}
 							alt="Portrait démasqué"
-							style={{width: '72px', height: '72px', borderRadius: '6px', objectFit: 'cover', border: '2px solid #3b82f6', marginLeft: 'auto'}}
+							style={{width: '64px', height: '80px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #3b82f6', marginLeft: 'auto'}}
 						/>
 					)}
 				</div>
@@ -804,9 +836,11 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                     )}
                 </div>
 
+                {/* Rubriques de vie sociale sur deux colonnes (équilibrées automatiquement) */}
+                <div className="recap-deux-colonnes">
                 {/* 2. Les Métiers */}
                 {metiers.length > 0 && (
-                    <>
+                    <div className="recap-rubrique">
                         <div className="carac-main-title mt-4" style={{background: '#166534'}}>Métiers & Occupations</div>
                         <div className="recap-box">
                             <div className="text-sm font-serif space-y-1">
@@ -815,10 +849,11 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                                 ))}
                             </div>
                         </div>
-                    </>
+                    </div>
                 )}
 
                 {/* 3. L'Équipement */}
+                <div className="recap-rubrique">
                 <div className="carac-main-title mt-4" style={{background: '#166534'}}>Équipement & Possessions</div>
                 <div className="recap-box">
                     <div className="text-sm font-serif space-y-1">
@@ -827,8 +862,10 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                         )) : <div className="italic text-gray-500">Aucun équipement.</div>}
                     </div>
                 </div>
+                </div>
 
                 {/* 4. Les Contacts */}
+                <div className="recap-rubrique">
                 <div className="carac-main-title mt-4" style={{background: '#166534'}}>Contacts & Alliés</div>
                 <div className="recap-box">
                     <div className="text-sm font-serif space-y-1">
@@ -837,8 +874,10 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                         )) : <div className="italic text-gray-500">Aucun contact.</div>}
                     </div>
                 </div>
+                </div>
 
                 {/* 5. Les Langues */}
+                <div className="recap-rubrique">
                 <div className="carac-main-title mt-4" style={{background: '#166534'}}>Érudition & Langues</div>
                 <div className="recap-box">
                     <div className="text-sm font-serif">
@@ -850,10 +889,11 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                         ) : null}
                     </div>
                 </div>
+                </div>
 
                 {/* 6. Familles, Titres et Statuts (S'ils existent, sinon on masque la boîte) */}
                 {bible.titres && bible.titres.length > 0 && (
-                    <>
+                    <div className="recap-rubrique">
                         {/* ✨ LE FIX : Un nom majestueux et fidèle au Livre de Base */}
                         <div className="carac-main-title mt-4" style={{background: '#166534'}}>Familles, Titres & Statuts</div>
                         <div className="recap-box">
@@ -863,8 +903,9 @@ export default function FicheParchemin({ character, gameData, detailed = false, 
                                 ))}
                             </div>
                         </div>
-                    </>
+                    </div>
                 )}
+                </div>
             </div>
 
             {/* ======================= PAGE 3 : FEUILLE DE MAGIE ======================= */}
