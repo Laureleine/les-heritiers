@@ -6,6 +6,34 @@ Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
+## Session du 29 Novembre 2026 — v18.2.3 (Le Parchemin Bien Relié)
+
+### Leçon 1 : tester l'impression avec un vrai PDF, pas à l'œil
+
+Playwright (déjà installé, `node_modules/playwright`) génère le PDF exact : `page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true })`, puis compter les pages (`/Type /Page`) et les rendre en PNG avec `pymupdf`. C'est ce qui a reproduit les pages blanches (4 pages au lieu de 2) et mesuré chaque correction. Un rendu `renderToString` seul ne suffit pas : sans le CDN Tailwind, la mise en page est fausse.
+
+### Leçon 2 : une page imprimée plus haute que la zone imprimable = page blanche
+
+`@page { margin: 3mm }` → zone utile 291 mm, mais `.recap-page { height: 297mm }` → 6 mm de trop → feuille blanche après chaque page. Et `overflow: hidden` masquait en silence le bas des fiches remplies (Contacts, Érudition, Familles). Les deux bugs existaient avant ; seul le premier avait été signalé.
+
+### Leçon 3 : tester avec les fiches les plus remplies de la sauvegarde
+
+Trier `backups/backup_*.json` par `JSON.stringify(c).length` donne les fiches extrêmes (Lathia Altov, Octavie Coudreau, Elysia Bromeveil). Une page de test Vite dans `backups/` (gitignoré, servie à `localhost:3000/backups/…`) peut importer `/src/...`, charger les vraies données de jeu (anon) et appeler `exportToPDF` — sans toucher au code suivi.
+
+### Leçon 4 : « aperçu identique à l'impression » = feuilles fixes découpées en JS
+
+On ne peut pas savoir en CSS où le navigateur coupera une page. Solution retenue : en mode feuille (`baseUrl` fourni), mêmes règles à l'écran et à l'impression (pas de `@media print`), feuilles de taille fixe 204×290 mm, et `pdfGenerator` découpe lui-même le contenu en feuilles avant `window.print()`. L'imprimante n'a plus rien à redécouper.
+
+### Leçon 5 : demander avant de supposer une forme ou une couleur héritée
+
+Portrait rond en page 1, carré en page 2 : jamais validé, introduit par défaut en v15.16.24. Quand un détail visuel paraît arbitraire, vérifier l'historique (`git log -S`) et poser la question plutôt que d'harmoniser d'office.
+
+### Leçon 6 : `heritiers.app` ne se résout pas depuis la machine de dev
+
+Pour vérifier le déploiement : `https://les-heritiers.vercel.app/version.json`.
+
+---
+
 ## Session du 18 Novembre 2026 — v18.2.2 (Les Brevets d'Invention)
 
 ### Leçon 1 : un effet porté par les données doit être appliqué par TOUS les chemins d'acquisition
