@@ -27,10 +27,14 @@ export default class ErrorBoundary extends React.Component {
     }
 
     componentDidCatch(error, info) {
+        // React wraps thrown values in Error(#520, { cause: original }). Log the real cause.
+        const realError = error?.cause || error;
+
         // Calcule fingerprint identique à errorLogger
-        const stack = error?.stack || '';
+        const stack = realError?.stack || error?.stack || '';
+        const message = realError?.message || error?.message || 'Erreur inconnue';
         const stackTop = stack.split('\n').slice(0, 3).join('|');
-        const raw = `${error?.message}|${stackTop}`;
+        const raw = `${message}|${stackTop}`;
         let hash = 0;
         for (let i = 0; i < raw.length; i++) {
             hash = (Math.imul(31, hash) + raw.charCodeAt(i)) | 0;
@@ -39,8 +43,8 @@ export default class ErrorBoundary extends React.Component {
 
         logError({
             type: 'crash',
-            message: error?.message || 'Erreur inconnue',
-            stack: error?.stack,
+            message,
+            stack,
             componentStack: info?.componentStack,
         });
 
