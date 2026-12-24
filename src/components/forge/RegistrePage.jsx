@@ -175,7 +175,7 @@ export default function RegistrePage({ onBack }) {
                 {cartesDeLaColonne.map(carte => (
                   <div 
                     key={carte.id} 
-                    draggable 
+                    draggable={isAdmin(userProfile)}
                     onDragStart={(e) => onDragStart(e, carte.id)}
                     onDragOver={(e) => onDragOver(e, carte.id)}
                     onClick={() => setCarteSelectionnee(carte)} 
