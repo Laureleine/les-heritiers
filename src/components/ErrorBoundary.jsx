@@ -15,6 +15,22 @@ function getLoreMessage(fingerprint) {
     return LORE_MESSAGES[idx];
 }
 
+// Après un déploiement, un onglet resté ouvert réclame des modules qui n'existent plus en ligne.
+// React.lazy mémorise l'échec : seul un rechargement de la page permet d'en sortir.
+const MODULE_INTROUVABLE = /dynamically imported module|Importing a module script failed/i;
+const CLE_RECHARGEMENT = 'heritiers_rechargement_module';
+
+// Un seul rechargement par minute, pour ne jamais boucler (hors ligne, par exemple)
+function peutRecharger() {
+    try {
+        if (Date.now() - Number(sessionStorage.getItem(CLE_RECHARGEMENT)) < 60_000) return false;
+        sessionStorage.setItem(CLE_RECHARGEMENT, String(Date.now()));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 export default class ErrorBoundary extends React.Component {
     constructor(props) {
         super(props);
@@ -47,6 +63,13 @@ export default class ErrorBoundary extends React.Component {
             stack,
             componentStack: info?.componentStack,
         });
+
+        if (MODULE_INTROUVABLE.test(message) && peutRecharger()) {
+            this.setState({ recovering: true });
+            // Le délai laisse partir le log avant le rechargement
+            setTimeout(() => window.location.reload(), 1200);
+            return;
+        }
 
         // Tentative de recovery automatique (1 seule fois)
         if (!this.state.retried) {

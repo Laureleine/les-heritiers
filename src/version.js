@@ -2,6 +2,16 @@
 
 export const VERSION_HISTORY = [
   {
+    version: "18.3.2 - \"La Page Retrouvée 📖\"",
+    date: "25 Décembre 2026",
+    description: "Après une mise à jour, une page devenue introuvable se recharge toute seule au lieu d'afficher « Perturbation du Tissu ».",
+    changes: [
+      "📖 **Fix — Page introuvable après une mise à jour :** Si le Grimoire était resté ouvert pendant une mise à jour, certaines pages refusaient de s'ouvrir et affichaient « Perturbation du Tissu ». Le Grimoire se recharge désormais tout seul.",
+      "✉️ **Fix — Inscription non validée :** Se connecter avant d'avoir validé son adresse affichait un message en anglais. Il explique maintenant quoi faire : ouvrir le lien reçu par courriel, en pensant aux indésirables.",
+      "🧪 **723 Sentinelles — aucune régression.** 6 nouvelles sentinelles veillent sur ces deux corrections.",
+    ],
+  },
+  {
     version: "18.3.1 - \"Les Chercheurs de Minuit 🏅\"",
     date: "25 Décembre 2026",
     description: "La chasse aux douze surprises de Noël a désormais son classement, et une surprise attend les trois premiers.",

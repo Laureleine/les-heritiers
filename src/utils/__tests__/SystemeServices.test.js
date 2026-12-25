@@ -42,6 +42,10 @@ describe('translateError', () => {
     expect(translateError({ message: 'JWT expired' })).toBe('Votre sceau de protection a expiré. Veuillez refermer et rouvrir le grimoire (Reconnexion).');
   });
 
+  it('traduit "Email not confirmed"', () => {
+    expect(translateError({ message: 'Email not confirmed' })).toContain('Sceau de Validation');
+  });
+
   it('traduit "Failed to fetch"', () => {
     expect(translateError({ message: 'Failed to fetch' })).toBe('Les fluides éthérés sont perturbés. Impossible de contacter les archives centrales (Erreur réseau).');
   });

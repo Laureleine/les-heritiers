@@ -4,6 +4,24 @@ Historique des messages rédigés pour Discord à chaque version, du plus récen
 
 ---
 
+## v18.3.2 — La Page Retrouvée 📖
+
+Chers Héritiers,
+
+Il arrivait qu'un Grimoire laissé ouvert pendant que les fées des Rouages y glissaient de nouveaux feuillets s'y perde un peu : on tournait une page, et voilà que le Tissu se troublait. Les fées, un rien confuses, ont trouvé le remède. Désormais, le Grimoire s'ébroue, se rouvre de lui-même et retrouve sa page.
+
+Elles ont aussi appris le français au portier ! Si votre Sceau de Validation n'est pas encore apposé, il vous indiquera poliment d'ouvrir le lien reçu par courriel, et de jeter un œil parmi les indésirables, où les missives aiment à se cacher.
+
+📖 Après une mise à jour, le Grimoire se recharge tout seul si une page lui manque
+✉️ Un message clair quand l'inscription n'est pas encore validée
+🧪 723 Sentinelles — aucune régression
+
+La chasse aux douze surprises continue jusqu'au soir du 6 janvier !
+
+*Mise à jour du 25 Décembre 1899*
+
+---
+
 ## v18.3.1 — Les Chercheurs de Minuit 🏅
 
 Chers Héritiers,
