@@ -6,6 +6,26 @@ Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
+## Session du 25 Décembre 2026 — v18.3.1 (Les Chercheurs de Minuit)
+
+### Leçon 1 : pas de `pg_cron` en base — remise différée par la première visite
+
+Pour agir à une date donnée sans planificateur : une fonction `security definer` qui vérifie elle-même la date et ne s'exécute qu'une fois (verrou + test « déjà fait »), appelée par l'appli à l'ouverture. Ici, `noel_podium()` à partir du 7 janvier 2027. **Ne pas attribuer à la main les titres `noel_1899_*` avant** : la remise se croirait déjà faite.
+
+### Leçon 2 : tester une date future en séparant le contrôle de l'action
+
+`noel_remettre_podium()` (interne, sans date) est essayée dans une transaction annulée ; `noel_podium()` (publique) ne fait que contrôler la date. Dans ces essais sur la prod, seulement des ajouts, jamais de `delete` sur les vraies lignes.
+
+### Leçon 3 : un classement = une fonction, pas une table ouverte
+
+Ouvrir la lecture de `noel_trouvailles` aurait révélé les heures trouvées. Une fonction qui renvoie pseudo, total et rang suffit. Les fonctions internes doivent être retirées à `anon` **et** `authenticated`, pas seulement à `public`.
+
+### Leçon 4 : capturer un composant isolé
+
+Page de test temporaire dans `backups/` (en `.js` avec `React.createElement` : le JSX n'y est pas transformé), Vite lancé par script, réponses Supabase simulées par Playwright. Premier démarrage de Vite : environ 30 s ; utiliser `waitUntil: 'commit'` puis attendre l'élément.
+
+---
+
 ## Session du 25 Décembre 2026 — v18.3.0 (Minuit, 1899)
 
 ### Leçon 1 : parcourir l'appli réelle avec un joueur fictif, sans toucher à la prod
