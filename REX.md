@@ -6,6 +6,30 @@ Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
+## Session du 25 Décembre 2026 — v18.3.0 (Minuit, 1899)
+
+### Leçon 1 : parcourir l'appli réelle avec un joueur fictif, sans toucher à la prod
+
+Playwright peut intercepter toutes les requêtes `*.supabase.co` : `characters`, `profiles` et les RPC sont simulés, les lectures publiques (`fairy_*`, `titres_honorifiques`…) passent avec la clé anon, aucune écriture ne part. La session se pose dans `localStorage` sous la clé littérale **`undefined`** (`storageKey: undefined` dans `config/supabase.js`). Le même script rejoué sur `les-heritiers.vercel.app` valide la mise en ligne avant de notifier.
+
+### Leçon 2 : les couleurs d'un titre viennent de la base, Tailwind ne les connaît pas
+
+`color_classes` de `titres_honorifiques` n'est pas lu par Tailwind : une classe absente de `src/` (ex. `bg-blue-950`) ne produit aucun style, sans erreur. Choisir des classes déjà utilisées dans le code.
+
+### Leçon 3 : couleurs globales des titres et des liens
+
+Les `h2`/`h3` prennent un bordeaux global et les liens changent de couleur au survol : sur fond sombre, fixer la couleur (`text-…` et `hover:text-…`). `ModalHeader` souffre encore de ce défaut (« Message du Docte » : bordeaux sur brun).
+
+### Leçon 4 : React 19 et `inert`
+
+`inert=""` est ignoré : passer un booléen (`inert={!ouverte}`).
+
+### Leçon 5 : fonction saisonnière = tests indépendants du calendrier
+
+Figer la date (`vi.useFakeTimers({ toFake: ['Date'] })`) ou simuler `estSaisonNoel` ; sinon la suite change de comportement le 7 janvier.
+
+---
+
 ## Session du 29 Novembre 2026 — v18.2.3 (Le Parchemin Bien Relié)
 
 ### Leçon 1 : tester l'impression avec un vrai PDF, pas à l'œil
