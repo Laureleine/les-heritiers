@@ -4,6 +4,28 @@ Historique des messages rédigés pour Discord à chaque version, du plus récen
 
 ---
 
+## v18.3.1 — Les Chercheurs de Minuit 🏅
+
+Chers Héritiers,
+
+Depuis ce matin, on gratte le givre, on fouille les recoins, on soupçonne les bibelots… Mais qui, de vous tous, a l'œil le plus vif ? Les fées, curieuses comme des pies, ont décidé de tenir le registre.
+
+Ouvrez l'horloge de Noël : sous son cadran figurent désormais les chercheurs de minuit, et la place que vous occupez parmi eux. Une seule trouvaille suffit pour y voir votre nom. À nombre égal de surprises, la meilleure place revient à qui les a trouvées en premier : ne traînez donc pas trop au coin du feu !
+
+Et lorsque la fête s'achèvera, le soir du 6 janvier, les trois premiers recevront chacun une surprise bien à eux. Laquelle ? Les fées pouffent derrière leurs éventails et refusent d'en dire un mot.
+
+🏅 Le classement des chercheurs, dans l'horloge de Noël
+⏳ À égalité, le premier arrivé garde l'avantage
+🎁 Une surprise pour chacun des trois premiers, après le 6 janvier
+🤫 On voit combien, jamais lesquelles : toujours aucun indice
+🧪 717 Sentinelles — aucune régression
+
+Bonne chasse à toutes et à tous !
+
+*Mise à jour du 25 Décembre 1899*
+
+---
+
 ## v18.3.0 — Minuit, 1899 ❄️
 
 Chers Héritiers,

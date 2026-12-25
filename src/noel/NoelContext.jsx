@@ -2,7 +2,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../config/supabase';
 import { showInAppNotification } from '../utils/SystemeServices';
-import { ecrireLocal, estSaisonNoel, lireLocal } from './reglesNoel';
+import { ecrireLocal, estSaisonNoel, estTempsDuPodium, lireLocal } from './reglesNoel';
 
 const rien = () => {};
 const INERTE = {
@@ -82,6 +82,19 @@ export function NoelProvider({ userProfile, refreshUserProfile, children }) {
     window.addEventListener('online', vider);
     return () => { annule = true; window.removeEventListener('online', vider); };
   }, [saison, userId, cleFile, ajouter, envoyer]);
+
+  // La fête finie, la première visite de janvier remet les titres du podium (la base ne le fait qu'une fois)
+  useEffect(() => {
+    if (!userId || !estTempsDuPodium() || lireLocal('noel_podium_1899', false)) return;
+    (async () => {
+      try {
+        const { data, error } = await supabase.rpc('noel_podium');
+        if (error) return;
+        ecrireLocal('noel_podium_1899', true);
+        if (data) contexte.current.refreshUserProfile?.();
+      } catch { /* hors ligne : ce sera à la prochaine visite */ }
+    })();
+  }, [userId]);
 
   const trouver = useCallback((heure) => {
     if (!actif || trouveesRef.current.has(heure)) return;

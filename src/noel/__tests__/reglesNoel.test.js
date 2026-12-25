@@ -1,5 +1,5 @@
 import {
-  estSaisonNoel, choisirScene, SCENES, choisirPersonnage, preparerHeros, lireLocal, ecrireLocal, repartirTexte,
+  estSaisonNoel, estTempsDuPodium, choisirScene, SCENES, choisirPersonnage, preparerHeros, lireLocal, ecrireLocal, repartirTexte,
 } from '../reglesNoel';
 
 const fairyData = { Ange: { isEnfoui: true }, Fouinard: { isEnfoui: false } };
@@ -17,6 +17,14 @@ describe('saison', () => {
     ['2027-01-06T23:00:00Z', false], // 07/01 00:00 à Paris
     ['2027-07-14T12:00:00Z', false],
   ])('%s → %s', (iso, attendu) => expect(estSaisonNoel(new Date(iso))).toBe(attendu));
+  it.each([
+    ['2026-12-25T12:00:00Z', false],
+    ['2027-01-06T22:59:00Z', false],
+    ['2027-01-06T23:00:00Z', true], // 07/01 00:00 à Paris
+    ['2027-01-31T12:00:00Z', true],
+    ['2027-02-01T12:00:00Z', false],
+    ['2028-01-10T12:00:00Z', false],
+  ])('podium %s → %s', (iso, attendu) => expect(estTempsDuPodium(new Date(iso))).toBe(attendu));
 });
 
 describe('tirage des scènes', () => {

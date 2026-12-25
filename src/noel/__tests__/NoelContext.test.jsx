@@ -82,6 +82,24 @@ it('hors saison : aucun appel', async () => {
   expect(supabase.from).not.toHaveBeenCalled();
 });
 
+it('après la fête : le podium est remis une fois, puis le profil rafraîchi', async () => {
+  vi.setSystemTime(new Date('2027-01-07T12:00:00Z'));
+  rpc.mockResolvedValue({ data: true, error: null });
+  const refresh = await monter();
+  expect(rpc).toHaveBeenCalledWith('noel_podium');
+  expect(refresh).toHaveBeenCalledTimes(1);
+  await monter();
+  expect(rpc).toHaveBeenCalledTimes(1);
+});
+
+it('podium en panne : nouvel essai à la visite suivante', async () => {
+  vi.setSystemTime(new Date('2027-01-07T12:00:00Z'));
+  rpc.mockResolvedValue({ data: null, error: { message: 'réseau' } });
+  await monter();
+  await monter();
+  expect(rpc).toHaveBeenCalledTimes(2);
+});
+
 it('décor coupé : inactif, et le choix est gardé', async () => {
   await monter();
   await act(async () => { noel.setDecorVisible(false); });

@@ -6,6 +6,7 @@ vi.mock('../../config/supabase', () => ({ supabase: { functions: { invoke } } })
 vi.mock('../../context/UserContext', () => ({ useUserContext: () => ({ session: { user: { id: 'u1' } } }) }));
 vi.mock('../../utils/supabaseGameData', () => ({ logOutilUsage: vi.fn() }));
 vi.mock('../CadeauxNoel', () => ({ default: () => <p>Vos cadeaux</p> }));
+vi.mock('../ClassementNoel', () => ({ default: () => <p>Le classement</p> }));
 vi.mock('react-leaflet', () => ({ Marker: ({ eventHandlers, icon, children }) => <button onClick={eventHandlers.click} data-html={icon.options.html}>lanterne{children}</button>, Tooltip: ({ children }) => <i>{children}</i> }));
 
 import HorlogeNoel from '../HorlogeNoel';
@@ -29,6 +30,7 @@ describe('horloge', () => {
     noel.trouvees = [1, 5, 9];
     ouvrirHorloge();
     expect(screen.getByText(/3 sur 12/)).toBeInTheDocument();
+    expect(screen.getByText('Le classement')).toBeInTheDocument();
     expect(screen.queryByRole('list')).toBeNull();
     expect(screen.getByRole('dialog').textContent).not.toMatch(/sapin|étrenne s|matou|miroir|bonnet|lanterne|houx|argot|enseigne|cristal/i);
   });

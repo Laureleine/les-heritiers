@@ -2,6 +2,18 @@
 
 export const VERSION_HISTORY = [
   {
+    version: "18.3.1 - \"Les Chercheurs de Minuit 🏅\"",
+    date: "25 Décembre 2026",
+    description: "La chasse aux douze surprises de Noël a désormais son classement, et une surprise attend les trois premiers.",
+    changes: [
+      "🏅 **Le classement des chercheurs :** Ouvrez l'horloge de Noël, en bas à gauche : vous y voyez votre place et celle des autres joueurs. Il suffit d'une surprise trouvée pour y entrer.",
+      "⏳ **Départage :** À nombre égal de surprises, la meilleure place revient à qui les a trouvées en premier.",
+      "🎁 **Un podium :** La fête s'achève le 6 janvier au soir. Les trois premiers recevront alors chacun une surprise bien à eux.",
+      "🤫 **Toujours aucun indice :** Le classement montre combien de surprises chacun a trouvées, jamais lesquelles.",
+      "🧪 **717 Sentinelles — aucune régression.** 13 nouvelles sentinelles veillent sur le classement et le podium.",
+    ],
+  },
+  {
     version: "18.3.0 - \"Minuit, 1899 ❄️\"",
     date: "25 Décembre 2026",
     description: "Le Grimoire fête Noël 1899 : une vitre givrée à votre nom, trois scènes au hasard, et douze surprises cachées dans toute l'appli.",

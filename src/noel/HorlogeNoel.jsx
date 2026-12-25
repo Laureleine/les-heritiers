@@ -6,6 +6,7 @@ import { possedeCadeaux } from './heures';
 import { lireLocal } from './reglesNoel';
 import OeufNoel, { BonnetNoel } from './OeufNoel';
 import CadeauxNoel from './CadeauxNoel';
+import ClassementNoel from './ClassementNoel';
 import './noel.css';
 
 const ROMAINS = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
@@ -71,6 +72,8 @@ export default function HorlogeNoel({ userProfile }) {
               {possedeCadeaux(userProfile.profile) && <CadeauxNoel />}
 
               {n > 0 && n < 12 && <p className="text-sm text-stone-600">Déjà sonnées : {trouvees.map(h => ROMAINS[h % 12]).join(', ')}.</p>}
+
+              <ClassementNoel />
 
               <div className="border-t border-amber-200 pt-4">
                 <p className="font-bold mb-2">Revoir</p>

@@ -1,6 +1,12 @@
 // Règles de Noël 1899 : dates, tirages et secret des Enfouis (aucun affichage ici).
 export const SCENES = ['salon', 'nuit', 'fees'];
 
+// Du 7 au 31 janvier 2027, heure de Paris : remise des titres du podium.
+export function estTempsDuPodium(date = new Date()) {
+  const jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+  return jour >= '2027-01-07' && jour <= '2027-01-31';
+}
+
 export function estSaisonNoel(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Paris', month: 'numeric', day: 'numeric' }).formatToParts(date);
   const lire = (type) => Number(parts.find(p => p.type === type).value);
