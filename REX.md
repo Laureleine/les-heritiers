@@ -6,6 +6,22 @@ Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
+## Session du 25 Décembre 2026 — v18.3.2 (La Page Retrouvée)
+
+### Leçon 1 : « Failed to fetch dynamically imported module » = onglet plus vieux que le déploiement
+
+L'ancien fichier `assets/*.js` n'existe plus et la règle `rewrites` de `vercel.json` renvoie `index.html` en 200 à sa place. `React.lazy` mémorise l'échec : réafficher le composant ne sert à rien, il faut recharger la page. C'est `ErrorBoundary` qui le fait, une fois par minute au plus, et seulement quand l'écran a déjà planté (rien de plus à perdre). Le Bureau continue de noter ces erreurs : elles ne sont un problème que si elles se répètent chez le même joueur.
+
+### Leçon 2 : une erreur « normale » peut cacher un message non traduit
+
+« Email not confirmed » est un refus attendu, mais `translateError` ne le connaissait pas. Au triage du Bureau, vérifier aussi ce que le joueur a lu à l'écran.
+
+### Leçon 3 : `useProphetie: Erreur interne` reste sans cause connue
+
+Trois épisodes en 2026 (juillet, octobre, décembre). La fonction `generate-prophetie` ne renvoie que « Erreur interne » ; la vraie cause n'est écrite que dans ses journaux Supabase. À faire remonter dans le Bureau si l'erreur revient.
+
+---
+
 ## Session du 25 Décembre 2026 — v18.3.1 (Les Chercheurs de Minuit)
 
 ### Leçon 1 : pas de `pg_cron` en base — remise différée par la première visite
