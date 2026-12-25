@@ -11,6 +11,7 @@ import { isSuperAdmin } from '../utils/authRoles';
 import { useUserContext } from '../context/UserContext';
 import { getDocteCircles, getVisiblePoints, filterPointsByListFilter } from '../utils/mapVisibility';
 import { supabase } from '../config/supabase';
+import LanterneChatNoir from '../noel/LanterneChatNoir';
 
 // ─── Tuiles ──────────────────────────────────────────────────────────────────
 
@@ -965,6 +966,8 @@ export default function CarteDeParisPage({ onBack }) {
 
             <MapClickHandler tool={tool} onMapClick={handleMapClick} />
             {flyTo && <FlyToLocation position={flyTo} />}
+
+            <LanterneChatNoir />
 
             {/* POI existants */}
             {filteredPoints.map(pt => (

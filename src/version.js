@@ -2,6 +2,21 @@
 
 export const VERSION_HISTORY = [
   {
+    version: "18.3.0 - \"Minuit, 1899 ❄️\"",
+    date: "25 Décembre 2026",
+    description: "Le Grimoire fête Noël 1899 : une vitre givrée à votre nom, trois scènes au hasard, et douze surprises cachées dans toute l'appli.",
+    changes: [
+      "❄️ **La vitre givrée :** Jusqu'au 6 janvier, le Grimoire s'ouvre derrière une vitre couverte de givre où s'écrit le nom de votre Héritier. Frottez-la du doigt ou de la souris pour découvrir ce qui se cache derrière. Pressé ? « Passer » ou la touche Échap.",
+      "🎭 **Trois scènes en théâtre d'ombres :** Le Salon, La Nuit de neige et Le Noël des Fées, tirées au hasard à chaque ouverture, avec le nom et le portrait de votre personnage. Vos personnages passent à tour de rôle.",
+      "🕛 **Les douze coups de minuit :** Douze surprises sont cachées dans les scènes et dans toute l'appli. L'horloge en bas à gauche compte vos trouvailles… et ne donne aucun indice.",
+      "🎁 **Trois étrennes pour qui les trouve toutes :** Le titre exclusif « Minuit, 1899 », les dés « Givre et Or » et une carte de vœux au nom de votre Héritier, à télécharger. Elles restent à vous toute l'année.",
+      "🤫 **Secrets bien gardés :** Le miroir des fées se trouble pour un Enfoui qui ne s'est pas encore révélé.",
+      "⚙️ **À votre goût :** Le décor se coupe dans les Préférences (« Décor de Noël 1899 »). Si votre appareil réduit les animations, les scènes restent fixes.",
+      "🗳️ **Bureau des Anomalies :** Tous les Héritiers peuvent voter sur les tickets qu'ils voient ; seuls les Gardiens déplacent les cartes.",
+      "🧪 **704 Sentinelles — aucune régression.** 89 nouvelles sentinelles veillent sur Noël.",
+    ],
+  },
+  {
     version: "18.2.3 - \"Le Parchemin Bien Relié 📜\"",
     date: "29 Novembre 2026",
     description: "La fiche PDF ne sort plus de pages blanches, ne coupe plus rien, et l'aperçu à l'écran est exactement ce qui sera imprimé.",

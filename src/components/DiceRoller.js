@@ -1,6 +1,7 @@
 // src/components/DiceRoller.js
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, Dices, RefreshCcw } from '../config/icons'; // ✨ FIX : On ne garde que les icônes réellement utilisées
+import OeufNoel, { HouxNoel } from '../noel/OeufNoel';
 // import dynamique dans le useEffect ci-dessous (économie ~11 MB de bundle)
 
 const parseAdj = (str) => str.split(',').map(n => parseInt(n.trim()));
@@ -23,6 +24,8 @@ const ADJACENCIES = {
         10: parseAdj("4,5,9,11,12"), 11: parseAdj("5,6,7,10,12"), 12: parseAdj("7,8,9,10,11")
     }
 };
+
+export const COULEURS_DES = { laiton: '#b45309', sang: '#dc2626', améthyste: '#7c3aed', ivoire: '#d4c5a9', givre: '#a9d3ee' };
 
 export default function DiceRoller({ use3DDice = false, diceTheme = 'laiton' }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -63,10 +66,7 @@ export default function DiceRoller({ use3DDice = false, diceTheme = 'laiton' }) 
                 if (cancelled) return;
 
                 containerEl.innerHTML = '';
-                const themeColor = diceTheme === 'sang' ? '#dc2626'
-                    : diceTheme === 'améthyste' ? '#7c3aed'
-                    : diceTheme === 'ivoire' ? '#d4c5a9'
-                    : '#b45309';
+                const themeColor = COULEURS_DES[diceTheme] || COULEURS_DES.laiton;
                 diceBoxRef.current = new DiceBox({
                     container: "#casino-dice-canvas",
                     assetPath: '/assets/dice-box/',
@@ -200,6 +200,7 @@ export default function DiceRoller({ use3DDice = false, diceTheme = 'laiton' }) 
         <>
             <style>{`
                 .felt-table { background-color: #064e3b; background-image: radial-gradient(circle, #065f46 0%, #022c22 100%); }
+                .felt-table-givre { background-color: #0a1c36; background-image: radial-gradient(circle, #2f5f8f 0%, #0a1c36 100%); }
                 .dice-glow { filter: drop-shadow(0 0 20px rgba(255,255,255,0.3)); }
                 @keyframes flip-dice {
                     0% { transform: rotateX(0deg) rotateY(0deg) scale(1); }
@@ -216,9 +217,11 @@ export default function DiceRoller({ use3DDice = false, diceTheme = 'laiton' }) 
             )}
 
             <div ref={modalRef} role="dialog" aria-modal="true" aria-label="Lanceur de dés" className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md transition-opacity duration-300 p-4 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-                <div className="relative w-full max-w-4xl felt-table overflow-hidden shadow-2xl" style={{ height: '85vh', borderRadius: '40px', border: '16px solid #451a03' }}>
+                <div className={`relative w-full max-w-4xl ${diceTheme === 'givre' ? 'felt-table-givre' : 'felt-table'} overflow-hidden shadow-2xl`} style={{ height: '85vh', borderRadius: '40px', border: `16px solid ${diceTheme === 'givre' ? '#ac882e' : '#451a03'}` }}>
                     <button onClick={handleCloseAndClear} className={`absolute top-6 right-6 text-stone-400 hover:text-white z-50 ${isOpen ? 'pointer-events-auto' : ''}`} aria-label="Fermer le lanceur de dés"><X size={32} /></button>
                     
+                    {isOpen && <OeufNoel heure={10} disparait nom="Un brin de houx" className="absolute bottom-6 left-6 z-20"><HouxNoel /></OeufNoel>}
+
                     <div id="casino-dice-canvas" className="absolute inset-0 w-full h-full z-0" style={{ pointerEvents: 'none' }}></div>
                     
                     <div className="relative z-10 w-full h-full flex flex-col items-center p-8 pointer-events-none">
@@ -230,7 +233,7 @@ export default function DiceRoller({ use3DDice = false, diceTheme = 'laiton' }) 
 
                         <div className="flex-1 flex items-center justify-center pointer-events-none">
                             {result && !isRolling && (
-                                <div className={`text-white text-9xl font-serif font-black dice-glow ${result.type === 'FLIP_FACE' ? 'animate-flip' : ''}`}>
+                                <div className={`${diceTheme === 'givre' ? 'text-lh-or-clair' : 'text-white'} text-9xl font-serif font-black dice-glow ${result.type === 'FLIP_FACE' ? 'animate-flip' : ''}`}>
                                     {result.values[diceType]}
                                 </div>
                             )}

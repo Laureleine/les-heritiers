@@ -4,6 +4,7 @@ import { ArrowLeft, Feather, Copy } from '../config/icons';
 import { supabase } from '../config/supabase';
 import { useUserContext } from '../context/UserContext';
 import { logOutilUsage } from '../utils/supabaseGameData';
+import { useNoel } from '../noel/NoelContext';
 
 const STYLES = [
   { id: 'bourgeois', label: 'Bourgeois', description: 'Le jargon snob et précieux des salons parisiens.' },
@@ -14,6 +15,7 @@ const STYLES = [
 
 export default function TraducteurArgot({ onBack }) {
   const { session } = useUserContext();
+  const noel = useNoel();
   const [texte, setTexte] = useState('');
   const [style, setStyle] = useState('bourgeois');
   const [resultat, setResultat] = useState(null);
@@ -23,6 +25,13 @@ export default function TraducteurArgot({ onBack }) {
 
   const traduire = async () => {
     if (!texte.trim() || loading) return;
+    // Noël 1899, onzième coup : réponse locale, sans appel à l'IA
+    if (noel.actif && texte.normalize('NFD').replace(/[^a-z]/gi, '').toLowerCase() === 'noel') {
+      noel.trouver(11);
+      setErreur(null);
+      setResultat('Noël ! Bourgeois, apache, ouvrier ou louchébem : ce soir, tout Paris parle la même langue.');
+      return;
+    }
     setLoading(true);
     setErreur(null);
     setResultat(null);

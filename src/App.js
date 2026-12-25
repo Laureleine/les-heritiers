@@ -28,6 +28,16 @@ import GrantAcceptanceModal from './components/GrantAcceptanceModal';
 import { usePendingGrants } from './hooks/usePendingGrants';
 import AnomalieEspeceConfirmModal from './components/AnomalieEspeceConfirmModal';
 import AjustementsDocteNotice from './components/AjustementsDocteNotice';
+import { NoelProvider, useNoel } from './noel/NoelContext';
+import LogoHeritiers from './noel/LogoHeritiers';
+
+const Noel = React.lazy(() => import('./noel/Noel').catch(() => ({ default: () => null })));
+
+// Noël 1899 remplace le décor habituel en saison ; il se charge à part, sans bloquer l'appli
+function FondDecor({ userProfile }) {
+  const { actif } = useNoel();
+  return actif ? <React.Suspense fallback={null}><Noel userProfile={userProfile} /></React.Suspense> : <BackgroundDecor />;
+}
 
 export default function App() {
   const { session, userProfile, refreshUserProfile, globalLoading, loadingStep, isRecoveryMode } = useAppInit();
@@ -103,6 +113,7 @@ export default function App() {
 
   return (
     <UserContext.Provider value={{ session, userProfile, refreshUserProfile }}>
+    <NoelProvider userProfile={userProfile} refreshUserProfile={refreshUserProfile}>
     <div className="min-h-screen bg-lh-parchemin pb-24 text-lh-encre">
       <OfflineBanner />
 
@@ -156,17 +167,11 @@ export default function App() {
         adminQueue={adminQueue}
         onMarkCorrected={markCorrected}
       />
-      <BackgroundDecor />
+      <FondDecor userProfile={userProfile} />
 
       <header className="pt-4 pb-3 text-center relative z-10 bg-lh-nuit border-b-2 border-lh-or">
         <div className="flex flex-wrap justify-center items-center gap-4">
-          <img
-            src="/assets/logo/logo-heritiers-soustitre.png"
-            alt="Les Héritiers — Aventures féeriques à la Belle Époque"
-            className="h-20 cursor-pointer hover:opacity-90 transition-opacity"
-            onClick={() => navigate('/')}
-            title="Retour à l'accueil"
-          />
+          <LogoHeritiers onAccueil={() => navigate('/')} />
           <button
             onClick={() => setShowVersionModal(true)}
             className="text-xs text-lh-or bg-lh-nuit/50 hover:bg-lh-nuit border border-lh-or/40 px-3 py-1 rounded-full uppercase tracking-widest font-bold transition-all shadow-sm flex items-center gap-2"
@@ -239,6 +244,7 @@ export default function App() {
         </div>
       )}
     </div>
+    </NoelProvider>
     </UserContext.Provider>
   );
 }

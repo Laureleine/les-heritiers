@@ -4,6 +4,7 @@ import { Sparkles, AlertCircle, CheckCircle2, Info, Moon } from '../config/icons
 import { getPixieAdvice } from '../utils/pixieBrain';
 import { supabase } from '../config/supabase';
 import { useUserContext } from '../context/UserContext';
+import OeufNoel, { BonnetNoel } from '../noel/OeufNoel';
 
 export default function PixieAssistant({ character, step, onSleep, fairyData }) {
     const { session, userProfile } = useUserContext();
@@ -386,6 +387,7 @@ export default function PixieAssistant({ character, step, onSleep, fairyData }) 
                         </div>
                     </div>
                 </button>
+                <OeufNoel heure={8} touches={5} nom="Le bonnet de Pixie" className="pixie-float absolute -top-4 left-1 z-10" style={{ animation: !isTalking ? 'pixieFlottement 2s ease-in-out infinite' : 'none' }}><BonnetNoel /></OeufNoel>
             </div>
         </>
     );

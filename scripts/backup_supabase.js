@@ -27,7 +27,7 @@ const TABLES = [
   // Référentiels
   'competences', 'competences_futiles', 'specialites', 'profils', 'social_items',
   // Vie sociale & équipement
-  'titres_honorifiques', 'heritier_notes', 'registre_forge',
+  'titres_honorifiques', 'heritier_notes', 'registre_forge', 'noel_trouvailles',
   // Support & signalements
   'bug_reports', 'support_tickets', 'support_messages',
   // Encyclopédie — éditions & propositions

@@ -4,6 +4,30 @@ Historique des messages rédigés pour Discord à chaque version, du plus récen
 
 ---
 
+## v18.3.0 — Minuit, 1899 ❄️
+
+Chers Héritiers,
+
+Il a gelé cette nuit sur Paris, et le givre s'est glissé jusque sur les vitres du Grimoire. Approchez… un nom s'y dessine en cristaux. Le vôtre. Frottez donc le carreau du bout des doigts : derrière, quelqu'un vous attend. Un salon où crépite le feu, les toits de Paris sous la neige, ou une clairière que les fées ont illuminée pour vous — le hasard en décide à chaque visite.
+
+Mais ouvrez l'œil ! Les fées ont caché douze surprises, dans ces scènes et dans tous les recoins du Grimoire. À chaque trouvaille, l'horloge avance d'un coup. Ne comptez pas sur elle pour vous aider : elle est muette comme une tombe. À qui fera sonner les douze coups de minuit, trois étrennes seront remises, et elles ne fondront pas avec la neige.
+
+La fête s'achève le soir du 6 janvier.
+
+❄️ Une vitre givrée au nom de votre personnage
+🎭 Trois scènes en théâtre d'ombres, tirées au hasard
+🕛 Douze surprises à dénicher, sans aucun indice
+🎁 Un titre exclusif, des dés de givre et une carte de vœux à votre nom
+⚙️ Le décor se coupe dans vos Préférences
+🗳️ Au Bureau des Anomalies, tous les Héritiers peuvent voter
+🧪 704 Sentinelles — aucune régression
+
+Joyeux Noël à toutes et à tous !
+
+*Mise à jour du 25 Décembre 1899*
+
+---
+
 ## v18.2.3 — Le Parchemin Bien Relié 📜
 
 Chers Héritiers,

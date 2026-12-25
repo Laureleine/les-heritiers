@@ -45,6 +45,8 @@ vi.mock('../../components/OfflineBanner', () => ({ default: () => null }));
 vi.mock('../../components/PendingValidationsAlert', () => ({ default: () => null }));
 vi.mock('../../components/PendingGrantsAlert', () => ({ default: () => null }));
 vi.mock('../../components/GrantAcceptanceModal', () => ({ default: () => null }));
+// Ce test ne doit pas dépendre du calendrier
+vi.mock('../../noel/reglesNoel', async (original) => ({ ...(await original()), estSaisonNoel: () => false }));
 vi.mock('../../utils/SystemeServices', () => ({ showInAppNotification: vi.fn() }));
 
 import App from '../../App';

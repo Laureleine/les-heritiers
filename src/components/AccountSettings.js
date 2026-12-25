@@ -3,9 +3,15 @@ import React, { useState } from 'react';
 import { iconMap, User, Mail, Gem, ExternalLink, Dices, Award, Palette, Bell, BookOpen, Sparkles, BellOff, Smartphone, MessageCircle, ArrowLeft, Lock, Eye, EyeOff } from '../config/icons';
 import { useAccountSettings } from '../hooks/useAccountSettings';
 import { useUserContext } from '../context/UserContext';
+import { useNoel } from '../noel/NoelContext';
+import { possedeCadeaux } from '../noel/heures';
+
+const CadeauxNoel = React.lazy(() => import('../noel/CadeauxNoel'));
 
 export default function AccountSettings({ onBack }) {
     const { session, userProfile, refreshUserProfile } = useUserContext();
+    const noel = useNoel();
+    const cadeauxNoel = possedeCadeaux(userProfile?.profile);
     const { state, setters, computed, handlers } = useAccountSettings(session, userProfile, refreshUserProfile);
 
     return (
@@ -103,6 +109,7 @@ export default function AccountSettings({ onBack }) {
                                     <option value="ivoire">🦴 Ivoire Ancien</option>
                                     <option value="améthyste">✨ Améthyste Féérique</option>
                                     <option value="sang">🩸 Rouge Vampyrique</option>
+                                    {cadeauxNoel && <option value="givre">❄️ Givre et Or</option>}
                                 </select>
                             </div>
 
@@ -130,6 +137,13 @@ export default function AccountSettings({ onBack }) {
                                 </label>
                             </div>
 
+                            {noel.saison && (
+                                <label className="flex items-center gap-3 p-3 bg-stone-50 rounded border border-stone-200 cursor-pointer hover:bg-stone-100">
+                                    <input type="checkbox" checked={noel.decorVisible} onChange={(e) => noel.setDecorVisible(e.target.checked)} className="w-4 h-4 text-amber-600" />
+                                    <span className="text-sm text-stone-700"><strong>Décor de Noël 1899</strong><br />Effet immédiat, sur cet appareil seulement.</span>
+                                </label>
+                            )}
+
                             <div className="pt-4 border-t border-stone-100">
                                 <label className="block text-sm font-bold text-stone-700 mb-2 flex items-center gap-2">
                                     <MessageCircle size={16} className="text-amber-500"/> Alerte Pneumatique
@@ -145,6 +159,7 @@ export default function AccountSettings({ onBack }) {
 
                 {/* COLONNE DROITE : NOTIFICATIONS & KO-FI */}
                 <div className="space-y-6">
+                    {cadeauxNoel && <React.Suspense fallback={null}><CadeauxNoel /></React.Suspense>}
                     <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl shadow-sm border border-amber-200 relative overflow-hidden">
                         <div className="absolute -right-4 -top-4 opacity-10">
                             <Gem size={100} />
