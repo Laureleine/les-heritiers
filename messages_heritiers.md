@@ -4,6 +4,24 @@ Historique des messages rédigés pour Discord à chaque version, du plus récen
 
 ---
 
+## v18.3.3 — L'Oreille de l'Oracle 🔮
+
+Chers Héritiers,
+
+L'Oracle des Brumes est une grande dame : il lui arrive, rarement, de garder le silence quand on vient lui demander le Songe de son Scellage. Jusqu'ici, elle boudait sans dire pourquoi, et les fées des Rouages en étaient réduites à se perdre en conjectures devant une porte close.
+
+L'une d'elles, plus hardie que les autres, a glissé une oreille contre le rideau. Désormais, quand l'Oracle se tait, la raison de son silence est aussitôt portée au Bureau des Anomalies. Rien ne change pour vous, sinon l'espoir de la voir bouder moins souvent !
+
+🔮 Si votre Songe ne s'ouvre pas, réessayez quelques instants plus tard
+🗳️ La vraie cause parvient maintenant au Bureau des Anomalies
+🧪 725 Sentinelles — aucune régression
+
+La chasse aux douze surprises continue jusqu'au soir du 6 janvier !
+
+*Mise à jour du 26 Décembre 1899*
+
+---
+
 ## v18.3.2 — La Page Retrouvée 📖
 
 Chers Héritiers,

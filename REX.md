@@ -6,6 +6,18 @@ Voir `REX_ESSENTIELS.md` pour le condensé des 13 règles les plus importantes.
 
 ---
 
+## Session du 26 Décembre 2026 — v18.3.3 (L'Oreille de l'Oracle)
+
+### Leçon 1 : une Edge Function doit renvoyer sa vraie erreur dans un champ `detail`
+
+`generate-prophetie` renvoie `error` (lu par le joueur) et `detail` (envoyé au Bureau par `useProphetie`). Avec Gemini, `response.text` vaut `undefined` si la réponse est bloquée ou tronquée : toujours `response.text?.trim()`, et noter `finishReason` / `blockReason`. La panne d'octobre était passagère (échec à 18:49:43, Songe enregistré à 18:49:49) ; celle de décembre reste inexpliquée.
+
+### Leçon 2 : la CLI Supabase a changé
+
+`[inbucket]` s'appelle désormais `[local_smtp]` dans `config.toml` (sinon tout déploiement échoue). Lancée par un agent, elle exige `--yes` pour toucher la prod : seulement après l'accord explicite de l'utilisateur. L'API `logs.all` a disparu, remplacée par `/analytics/endpoints/logs` (SQL ClickHouse ; la table `function_logs` n'y existe pas).
+
+---
+
 ## Session du 25 Décembre 2026 — v18.3.2 (La Page Retrouvée)
 
 ### Leçon 1 : « Failed to fetch dynamically imported module » = onglet plus vieux que le déploiement

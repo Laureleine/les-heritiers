@@ -160,9 +160,12 @@ Atouts : ${atoutsNoms || 'aucun'}`
       contents,
     })
 
-    const prophetie = response.text.trim()
+    // response.text est undefined si Gemini bloque ou tronque la réponse
+    const prophetie = response.text?.trim()
     if (!prophetie) {
-      return new Response(JSON.stringify({ error: 'Génération échouée' }), {
+      const detail = `Réponse vide — finishReason: ${response.candidates?.[0]?.finishReason ?? '—'}, blockReason: ${response.promptFeedback?.blockReason ?? '—'}`
+      console.error('generate-prophetie:', detail)
+      return new Response(JSON.stringify({ error: 'Génération échouée', detail }), {
         status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       })
     }
@@ -178,7 +181,9 @@ Atouts : ${atoutsNoms || 'aucun'}`
 
   } catch (error) {
     console.error('generate-prophetie error:', error)
-    return new Response(JSON.stringify({ error: 'Erreur interne' }), {
+    // detail : destiné au Bureau des Anomalies (via useProphetie), jamais affiché au joueur
+    const detail = String((error as Error)?.message ?? error).slice(0, 500)
+    return new Response(JSON.stringify({ error: 'Erreur interne', detail }), {
       status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     })
   }

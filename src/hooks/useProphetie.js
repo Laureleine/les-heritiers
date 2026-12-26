@@ -39,12 +39,13 @@ export function useProphetie() {
             if (!res.ok) {
                 const err = new Error(json.error || 'Erreur inconnue');
                 err.httpStatus = res.status;
+                err.detail = json.detail;
                 throw err;
             }
             setProphetieText(json.prophetie);
         } catch (e) {
             // 403 = comportement métier attendu (Docte sans Songe révélé, accès refusé) — pas une vraie erreur
-            if (e.httpStatus !== 403) console.error('useProphetie:', e);
+            if (e.httpStatus !== 403) console.error('useProphetie:', e, ...(e.detail ? [e.detail] : []));
             setProphetieText(null);
             setShowSonge(false);
             setErrorMessage(e.message || 'Erreur inconnue');

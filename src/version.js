@@ -2,6 +2,15 @@
 
 export const VERSION_HISTORY = [
   {
+    version: "18.3.3 - \"L'Oreille de l'Oracle 🔮\"",
+    date: "26 Décembre 2026",
+    description: "Quand le Songe refuse de s'ouvrir, le Bureau des Anomalies en connaît désormais la vraie raison.",
+    changes: [
+      "🔮 **Songe du Scellage :** Il arrive, rarement, que le Songe ne s'ouvre pas. La cause exacte est maintenant transmise au Bureau des Anomalies, pour pouvoir y remédier. Si cela vous arrive, réessayez quelques instants plus tard.",
+      "🧪 **725 Sentinelles — aucune régression.** 2 nouvelles sentinelles veillent sur le Songe.",
+    ],
+  },
+  {
     version: "18.3.2 - \"La Page Retrouvée 📖\"",
     date: "25 Décembre 2026",
     description: "Après une mise à jour, une page devenue introuvable se recharge toute seule au lieu d'afficher « Perturbation du Tissu ».",
